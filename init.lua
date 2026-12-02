@@ -8,6 +8,12 @@ vim.cmd("set shiftwidth=4")
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- autoreload when file changes (whne using external text editor, etc..)
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+  command = "checktime",
+})
+vim.opt.conceallevel = 1
 
 -- LAZY.NVIM & PLUGINS --------------------- 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

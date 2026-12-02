@@ -50,9 +50,17 @@ local lspConfigs = function ()
 
 	vim.lsp.config['clangd'] = {
 		cmd = {'clangd', '--query-driver=**'},
-		filetypes = {'c', 'cpp', 'c++', 'h'},
+		filetypes = {'c', 'cpp', 'cuda'},
 	}
 	vim.lsp.enable("clangd")
+
+
+    vim.lsp.config['asm_lsp'] = {
+        cmd = {'asm-lsp'},
+        filetypes = {'asm', 's'},
+    }
+    vim.lsp.enable('asm_lsp')
+
 
 	vim.lsp.config['terraformls'] = {
 		cmd = { 'terraform-ls', 'serve' },
